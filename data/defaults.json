@@ -1,0 +1,8 @@
+{
+  "default_material": "Mild Steel (MS)",
+  "default_machine": "Ace Micromatic",
+  "dxf_snap_tolerance_mm": 0.05,
+  "safe_clearance_x_mm": 4.0,
+  "safe_clearance_z_mm": 2.0,
+  "chuck_safety_margin_z_mm": 10.0
+}

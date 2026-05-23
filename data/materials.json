@@ -1,0 +1,20 @@
+{
+  "Mild Steel (MS)": {
+    "roughing": { "vc": 120.0, "feed": 0.25, "doc": 2.0 },
+    "finishing": { "vc": 160.0, "feed": 0.10, "doc": 0.3 },
+    "grooving": { "vc": 80.0, "feed": 0.08, "doc": 1.0 },
+    "threading": { "vc": 90.0, "feed": 1.5, "doc": 0.2 }
+  },
+  "Stainless Steel (SS)": {
+    "roughing": { "vc": 80.0, "feed": 0.20, "doc": 1.5 },
+    "finishing": { "vc": 100.0, "feed": 0.08, "doc": 0.2 },
+    "grooving": { "vc": 50.0, "feed": 0.05, "doc": 0.8 },
+    "threading": { "vc": 60.0, "feed": 1.5, "doc": 0.15 }
+  },
+  "Aluminium": {
+    "roughing": { "vc": 250.0, "feed": 0.30, "doc": 3.0 },
+    "finishing": { "vc": 350.0, "feed": 0.12, "doc": 0.3 },
+    "grooving": { "vc": 150.0, "feed": 0.10, "doc": 1.5 },
+    "threading": { "vc": 180.0, "feed": 1.5, "doc": 0.25 }
+  }
+}

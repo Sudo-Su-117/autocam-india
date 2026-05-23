@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoCAM India — Drawing to G-Code / ड्रॉइंग से जी-कोड</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Modern Outfit Typography from Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Banner -->
+    <header class="app-header">
+      <div class="logo-area">
+        <h1>AutoCAM India 🇮🇳</h1>
+        <p class="subtitle">Offline-First CNC Lathe Turning Automation / लेथ ऑटोमेशन</p>
+      </div>
+      <div class="status-badge" id="api-status">
+        <span class="indicator"></span> API Connected / कनेक्टेड
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="app-grid">
+      <!-- LEFT COLUMN: 5-STEP WIZARD (350px) -->
+      <section class="wizard-panel card">
+        <div class="card-header">
+          <h2>Wizard Steps / कार्यसूची</h2>
+        </div>
+        <div class="wizard-steps">
+          <!-- Step 1: Upload DXF -->
+          <div class="step-card" id="step-1">
+            <div class="step-badge">1</div>
+            <div class="step-content">
+              <h3>Upload Drawing / ड्रॉइंग अपलोड</h3>
+              <div class="drop-zone" id="drop-zone">
+                <p>Drag & Drop DXF file here / यहाँ फ़ाइल डालें</p>
+                <span>or / या</span>
+                <button class="btn btn-secondary" id="btn-browse">Browse File / फ़ाइल चुनें</button>
+                <input type="file" id="file-input" accept=".dxf" style="display: none;">
+              </div>
+              <p class="file-name-label" id="file-name">No file selected / कोई फ़ाइल नहीं चुनी गई</p>
+            </div>
+          </div>
+
+          <!-- Step 2: Settings -->
+          <div class="step-card disabled" id="step-2">
+            <div class="step-badge">2</div>
+            <div class="step-content">
+              <h3>Configuration / सेटअप</h3>
+              <div class="form-group">
+                <label for="material-select">Material / कच्चा माल</label>
+                <select id="material-select" disabled>
+                  <option>Mild Steel (MS)</option>
+                  <option>Stainless Steel (SS)</option>
+                  <option>Aluminium</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="machine-select">Machine Controller / मशीन</label>
+                <select id="machine-select" disabled>
+                  <option>Ace Micromatic</option>
+                  <option>HMT Lathe</option>
+                  <option>BFW Lathe</option>
+                  <option>Kirloskar Lathe</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="stock-dia">Diameter / व्यास (Ø mm)</label>
+                  <input type="number" id="stock-dia" value="50.0" step="0.5" disabled>
+                </div>
+                <div class="form-group">
+                  <label for="stock-len">Length / लंबाई (L mm)</label>
+                  <input type="number" id="stock-len" value="100.0" step="1" disabled>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Run Engine -->
+          <div class="step-card disabled" id="step-3">
+            <div class="step-badge">3</div>
+            <div class="step-content">
+              <h3>Generate / जी-कोड बनाएं</h3>
+              <button class="btn btn-primary btn-full" id="btn-generate" disabled>
+                ⚡ GENERATE G-CODE / जी-कोड बनाएं
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 4: Download -->
+          <div class="step-card disabled" id="step-4">
+            <div class="step-badge">4</div>
+            <div class="step-content">
+              <h3>Export / डाउनलोड</h3>
+              <button class="btn btn-accent btn-full" id="btn-download" disabled>
+                💾 DOWNLOAD .NC FILE / डाउनलोड करें
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CENTER COLUMN: INTERACTIVE VISUALIZER CANVAS (600px) -->
+      <section class="visualizer-panel card">
+        <div class="tabs-header">
+          <button class="tab-btn active" data-tab="tab-cad">📐 2D Drawing Sketch / ड्रॉइंग स्केच</button>
+          <button class="tab-btn" data-tab="tab-sim">🎬 Toolpath Simulator / सिम्युलेटर</button>
+        </div>
+        <div class="tab-content active" id="tab-cad">
+          <div class="canvas-container">
+            <canvas id="cad-canvas"></canvas>
+            <div class="canvas-instructions">Upper-half profile view of the workpiece centerline (X=0)</div>
+          </div>
+        </div>
+        <div class="tab-content" id="tab-sim">
+          <div class="canvas-container">
+            <canvas id="sim-canvas"></canvas>
+            <div class="sim-controls">
+              <button class="btn btn-sm" id="sim-prev">◀ Prev</button>
+              <input type="range" id="sim-slider" min="0" max="100" value="0">
+              <button class="btn btn-sm" id="sim-next">Next ▶</button>
+              <span id="sim-step-label">Step: 0/0 / कदम</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: G-CODE PREVIEW & SAFETY DIAGNOSTICS (300px) -->
+      <section class="preview-panel card">
+        <div class="card-header">
+          <h2>Tape Preview / जी-कोड प्रोग्राम</h2>
+        </div>
+        <div class="preview-container">
+          <textarea id="gcode-area" readonly placeholder="G-code program will appear here..."></textarea>
+        </div>
+        <div class="diagnostics-container">
+          <h3>Safety Diagnostics / सुरक्षा रिपोर्ट</h3>
+          <div class="diag-list" id="diag-list">
+            <div class="diag-item info">Ready. Upload a drawing to verify toolpath safety.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "T0101": {
+    "name": "OD Roughing Tool (CNMG)",
+    "type": "roughing",
+    "insert_angle": 80.0,
+    "nose_radius": 0.8,
+    "width": 16.0
+  },
+  "T0202": {
+    "name": "OD Finishing Tool (DNMG)",
+    "type": "finishing",
+    "insert_angle": 55.0,
+    "nose_radius": 0.4,
+    "width": 12.0
+  },
+  "T0303": {
+    "name": "Grooving Tool",
+    "type": "grooving",
+    "insert_angle": 90.0,
+    "nose_radius": 0.2,
+    "width": 3.0
+  },
+  "T0404": {
+    "name": "Threading Tool",
+    "type": "threading",
+    "insert_angle": 60.0,
+    "nose_radius": 0.1,
+    "width": 16.0
+  }
+}
